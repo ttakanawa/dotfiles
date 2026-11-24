@@ -6,10 +6,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/stablyai/orca.git",
       "skillPath": "skills/orca-cli/SKILL.md",
-      "skillFolderHash": "154e3b5eae2d8e67c5a28b99b822894c3f053ff3",
+      "skillFolderHash": "16687e22e2cd1acc26c39c120e7d8fa4b0216175",
       "installedAt": "2026-10-12T12:40:12.900Z",
-      "updatedAt": "2026-11-18T13:48:57.684Z",
-      "commit": "3bb9bcba317b9417c6590627ead2fdc2bee2d111"
+      "updatedAt": "2026-11-23T02:36:47.240Z",
+      "commit": "7aa1baaa25530504ea93c6b8d1e85572e97c1a82"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
@@ -64,10 +64,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ttakanawa/agent-skills.git",
       "skillPath": "skills/open-pr/SKILL.md",
-      "skillFolderHash": "b86d3f10747d30c85d8adddccef2281320316fc6",
+      "skillFolderHash": "19bd531c109ed2817848679c76401a4f08b002fc",
       "installedAt": "2026-10-14T15:17:58.226Z",
-      "updatedAt": "2026-11-18T13:49:03.166Z",
-      "commit": "5d2cd0f025dd53e52a401a35f71f0d0b50ffd0b9"
+      "updatedAt": "2026-11-23T02:36:47.270Z",
+      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394"
     },
     "update-commit-message": {
       "source": "ttakanawa/agent-skills",
