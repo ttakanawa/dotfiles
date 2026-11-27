@@ -3,6 +3,7 @@ tap "laishulu/homebrew"
 tap "osx-cross/arm"
 tap "osx-cross/avr"
 tap "qmk/qmk"
+tap "ttakanawa/skitchish"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Yet another cross-platform graphical process/system monitor
@@ -89,6 +90,8 @@ cask "obsidian"
 cask "postman"
 # Control your tools with a few keystrokes
 cask "raycast"
+# Capture and annotate images
+cask "ttakanawa/skitchish/skitchish", trusted: true
 # Team communication and collaboration software
 cask "slack"
 # Music streaming service
