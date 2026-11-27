@@ -1,14 +1,16 @@
 ---
 name: explain-schema
-description: Explain relational database schemas and table structures with a Unicode relationship diagram followed by a concise table-granularity summary. Use when describing how database tables relate, what one record represents, and each table's role. Do not use for unrelated Markdown tables.
+description: Explain relational database schemas with a Unicode relationship diagram and a summary of what each table's rows represent. Use only for plain text displayed directly in a terminal. Skip Orca's Chat UI, Markdown, HTML, and output with an unknown destination.
 ---
 
 # Explain Schema
 
-When explaining a relational database schema, present the information in this order:
+Present the explanation in this order.
 
 1. A Unicode box-drawing relationship diagram.
 2. A three-column summary covering each table's record granularity and role.
+
+Output both directly as plain text without Markdown code fences.
 
 ## Relationship Diagram
 
