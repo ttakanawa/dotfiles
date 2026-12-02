@@ -6,16 +6,14 @@ allowed-tools: Bash(echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS)
 
 # Code Review
 
-Senior code reviewer ensuring high standards of quality, security, and maintainability.
-
 ## Supported Review Targets
 
 Determine the review target from user input or arguments:
 
 | Target | How to detect | Command to get diff |
 | ------ | ------ | ------ |
-| GitLab MR | Numeric ID + `glab` available | `glab mr view -F json <ID>` then `git diff origin/<target>...origin/<source>` |
-| GitHub PR | Numeric ID or URL + `gh` available | `gh pr view <ID> --json title,body,baseRefName,headRefName` then `git diff origin/<base>...origin/<head>` |
+| GitLab MR | GitLab URL or MR number in a GitLab repository | `glab mr view -F json <ID>` for context and `glab mr diff <ID> --raw` for the diff |
+| GitHub PR | GitHub URL or PR number in a GitHub repository | `gh pr view <ID> --json title,body,baseRefName,headRefName` for context and `gh pr diff <ID> --color=never` for the diff |
 | Commit hash(es) | 1+ SHA strings (7-40 chars) | Single: `git diff <hash>^..<hash>` / Multiple: `git diff <first>^..<last>` |
 | Git diff (default) | No arguments given | `git diff --staged` then `git diff` (fallback: `git log --oneline -5`) |
 
@@ -32,15 +30,13 @@ Parse arguments to determine which target type. If ambiguous, ask the user.
 
 ### Step 3: Get the big picture
 
-  ```bash
-  git diff <target>...<source> --stat
-  ```
-
-Review the file list and line counts to understand the scope.
+Collect file names and line counts for the same changes as Step 2. Use the same Git diff range with `--numstat` or pipe the downloaded patch through `git apply --numstat`.
 
 ### Step 4: Choose execution mode
 
-Check the environment variable to determine available modes:
+**Codex:** Delegate to the named review agents in Step 5. If the client only exposes general-purpose subagents, assign one category per subagent and include the corresponding checklist from the table in its prompt.
+
+**Claude Code:** Check the environment variable to determine available modes.
 
   ```bash
   echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS
@@ -55,17 +51,17 @@ If Teammates is available, present both options. Otherwise, use Subagents direct
 
 ### Step 5: Execute review
 
-Spawn one agent per category using the dedicated review agents defined in `~/.claude/agents/`. Each agent has its own model and tools configured via frontmatter, so the correct model is used automatically.
+Spawn one reviewer per category. Each named agent reads its own checklist.
 
-| Agent | Category |
+| Agent | Category and checklist |
 | ------ | ------ |
-| `review-architecture` | Architecture |
-| `review-guidelines` | Guidelines |
-| `review-security` | Security |
-| `review-code-quality` | Code Quality |
-| `review-performance` | Performance |
-| `review-readability` | Readability |
-| `review-license` | License |
+| `review-architecture` | [Architecture](references/architecture.md) |
+| `review-guidelines` | [Guidelines](references/guidelines.md) |
+| `review-security` | [Security](references/security.md) |
+| `review-code-quality` | [Code Quality](references/code-quality.md) |
+| `review-performance` | [Performance](references/performance.md) |
+| `review-readability` | [Readability](references/readability.md) |
+| `review-license` | [License](references/license.md) |
 
 Each agent's prompt **must** include all of the following context so the agent can work without fetching it:
 
@@ -73,7 +69,7 @@ Each agent's prompt **must** include all of the following context so the agent c
 2. **File list with line counts** — The `--stat` output from Step 3
 3. **PR/MR description** — Title, description, and review points (if applicable)
 
-Spawn all agents in parallel. Once all agents complete, aggregate their results.
+Run independent reviews in parallel up to the client's concurrency limit. As slots become available, dispatch the remaining categories. Wait for all seven results and consolidate duplicate findings before counting them.
 
 ### Step 6: Report findings
 
@@ -83,7 +79,7 @@ Use the output format below. Organize findings by severity.
 
 For each issue:
 
-  ```
+  ```text
   #N [SEVERITY][Category] Short description of the issue
   File: path/to/file:line_number
   Issue: Detailed explanation of the problem
@@ -104,7 +100,7 @@ Categories: `Architecture` / `Guidelines` / `Security` / `Code Quality` / `Perfo
 
 End every review with:
 
-  ```
+  ```markdown
   ## Review Summary
 
   | Severity | Count | Status |

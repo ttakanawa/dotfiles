@@ -53,6 +53,7 @@ All documentation and comments in this repository are written in English.
 ├── .codex/
 │   ├── .gitignore               # Allowlist for tracked Codex files
 │   ├── AGENTS.md                → symlink → ../.claude/CLAUDE.md
+│   ├── agents/                  # Named code review subagents
 │   ├── config.toml              # User-level Codex configuration
 │   ├── hooks.json               # Codex hook definitions
 │   ├── keybindings.json         # Codex app keybindings
@@ -102,6 +103,7 @@ All documentation and comments in this repository are written in English.
       ├── hooks.json       → dotfiles/.codex/hooks.json
       ├── keybindings.json → dotfiles/.codex/keybindings.json
       ├── AGENTS.md        → dotfiles/.codex/AGENTS.md
+      ├── agents/          → dotfiles/.codex/agents/
       ├── rules/           → dotfiles/.codex/rules/
       ├── scripts/         → dotfiles/.codex/scripts/
       └── ...                                  # Auth, sessions, caches, and other runtime state
@@ -158,11 +160,10 @@ Never add attribution footers (e.g., "Generated with Claude Code") to any output
 | `Codex` | `~/.codex/config.toml` | `[mcp_servers.<name>]` in TOML |
 | `OpenCode` | `~/.config/opencode/opencode.json` | `mcp` in JSON / JSONC |
 
-### Claude Code Agents
+### Code Review Agents
 
-<https://code.claude.com/docs/en/sub-agents>
-
-Keep this section in sync with [agents](.claude/agents/). Update it whenever agents are added or removed.
+Use `$code-review` in Codex or `/code-review` in Claude Code to run the [shared review workflow](.agents/skills/code-review/SKILL.md).
+Keep this list in sync with the [Claude Code definitions](.claude/agents/) and [Codex definitions](.codex/agents/).
 
 | Agent | Description |
 | ------ | ------------- |

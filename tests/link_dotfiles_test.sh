@@ -27,6 +27,7 @@ make_fixture() {
     "$fixture_repo/.config" \
     "$fixture_repo/.agents" \
     "$fixture_repo/.claude" \
+    "$fixture_repo/.codex/agents" \
     "$fixture_repo/.codex/rules" \
     "$fixture_repo/.codex/scripts" \
     "$fixture_home"
@@ -43,6 +44,7 @@ make_fixture() {
   printf '{"hooks":{}}\n' >"$fixture_repo/.codex/hooks.json"
   printf '[]\n' >"$fixture_repo/.codex/keybindings.json"
   ln -s ../.claude/CLAUDE.md "$fixture_repo/.codex/AGENTS.md"
+  printf 'name = "review-security"\n' >"$fixture_repo/.codex/agents/review-security.toml"
   printf 'prefix_rule()\n' >"$fixture_repo/.codex/rules/default.rules"
   printf '#!/bin/sh\n' >"$fixture_repo/.codex/scripts/custom.sh"
   cp "$source_script" "$fixture_repo/link_dotfiles.sh"
@@ -58,7 +60,7 @@ run_setup() {
 assert_managed_links() {
   test_name=$1
 
-  for entry in config.toml hooks.json keybindings.json AGENTS.md rules scripts; do
+  for entry in config.toml hooks.json keybindings.json AGENTS.md agents rules scripts; do
     link_path="$fixture_home/.codex/$entry"
     expected_target="$fixture_repo/.codex/$entry"
 
@@ -72,7 +74,7 @@ assert_managed_links() {
     fi
 
     case "$entry" in
-      rules|scripts)
+      agents|rules|scripts)
         if [ ! -d "$link_path" ]; then
           fail "$test_name: $entry resolves to a directory"
         fi
@@ -134,7 +136,8 @@ test_creates_real_codex_home_on_fresh_setup() {
 test_preserves_existing_real_codex_home() {
   test_name='preserves an existing real Codex home'
   make_fixture "$test_root/existing"
-  mkdir -p "$fixture_home/.codex"
+  mkdir -p "$fixture_home/.codex/agents"
+  printf 'name = "local"\n' >"$fixture_home/.codex/agents/local.toml"
   printf 'runtime\n' >"$fixture_home/.codex/history.jsonl"
   printf 'local config\n' >"$fixture_home/.codex/config.toml"
 
@@ -148,6 +151,9 @@ test_preserves_existing_real_codex_home() {
   fi
   if [ "$(cat "$fixture_home/.codex/config.toml.pre-manage-dotfiles" 2>/dev/null)" != 'local config' ]; then
     fail "$test_name: conflicting managed files are backed up"
+  fi
+  if [ "$(cat "$fixture_home/.codex/agents.pre-manage-dotfiles/local.toml" 2>/dev/null)" != 'name = "local"' ]; then
+    fail "$test_name: conflicting agents directory is backed up"
   fi
   assert_managed_links "$test_name"
   pass "$test_name"
@@ -218,16 +224,23 @@ path_exists_for_test() {
 }
 
 test_codex_gitignore_allows_only_managed_code() {
-  test_name='allows Codex rules and scripts while ignoring runtime state'
+  test_name='allows managed Codex agents, rules and scripts while ignoring runtime state'
   fixture="$test_root/gitignore"
-  mkdir -p "$fixture/.codex/rules" "$fixture/.codex/scripts" "$fixture/.codex/sessions"
+  mkdir -p "$fixture/.codex/agents" "$fixture/.codex/rules" "$fixture/.codex/scripts" "$fixture/.codex/sessions"
   cp "$script_dir/../.codex/.gitignore" "$fixture/.codex/.gitignore"
+  printf 'name = "review-security"\n' >"$fixture/.codex/agents/review-security.toml"
   printf 'prefix_rule()\n' >"$fixture/.codex/rules/default.rules"
   printf '#!/bin/sh\n' >"$fixture/.codex/scripts/custom.sh"
   printf 'secret\n' >"$fixture/.codex/auth.json"
   printf 'session\n' >"$fixture/.codex/sessions/session.json"
   git -C "$fixture" init -q
 
+  if git -C "$fixture" check-ignore -q .codex/agents/review-security.toml; then
+    fail "$test_name: agent definitions are available for Git tracking"
+  fi
+  if ! git -C "$fixture" check-ignore -q .codex/agents/review-security.toml.bak; then
+    fail "$test_name: agent definition backups remain ignored"
+  fi
   if git -C "$fixture" check-ignore -q .codex/rules/default.rules; then
     fail "$test_name: rules are available for Git tracking"
   fi

@@ -41,7 +41,7 @@ link_codex_entry() {
   target_path="$HOME/.codex/$entry"
 
   case "$entry" in
-    rules|scripts)
+    agents|rules|scripts)
       if [ ! -d "$source_path" ]; then
         echo "managed Codex directory does not resolve: $source_path" >&2
         return 1
@@ -114,7 +114,7 @@ link_codex_dotfiles() {
 
   mkdir -p "$codex_repo"
 
-  for entry in .gitignore config.toml hooks.json keybindings.json AGENTS.md rules scripts; do
+  for entry in .gitignore config.toml hooks.json keybindings.json AGENTS.md agents rules scripts; do
     source_path="$codex_home/$entry"
     target_path="$codex_repo/$entry"
 
@@ -139,7 +139,7 @@ link_codex_dotfiles() {
     fi
   done
 
-  for entry in config.toml hooks.json keybindings.json AGENTS.md rules scripts; do
+  for entry in config.toml hooks.json keybindings.json AGENTS.md agents rules scripts; do
     link_codex_entry "$entry"
   done
 }
