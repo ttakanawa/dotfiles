@@ -2,9 +2,6 @@
 # ASK
 # ──────────────────────────────
 
-# ─── aws ───
-prefix_rule(pattern=["aws"], decision="prompt")
-
 # ─── shell ───
 prefix_rule(pattern=["sh"], decision="prompt")
 

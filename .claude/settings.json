@@ -157,8 +157,6 @@
       "Read(./build)"
     ],
     "ask": [
-      "Bash( ─── aws ─── )",
-      "Bash(aws:*)",
       "Bash( ─── shell ─── )",
       "Bash(sh:*)",
       "Bash( ─── system ─── )",
