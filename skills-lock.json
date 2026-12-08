@@ -1,0 +1,75 @@
+{
+  "skills": {
+    "ast-grep": {
+      "commit": "0613dc7f82bbfb3b557380b54726b92f73358460",
+      "computedHash": "66228b33a8e8327e2f3eeef8b7c9135bfd0e9ed11990529b0f1cef4d8fc7bf55",
+      "skillPath": "ast-grep/skills/ast-grep/SKILL.md",
+      "source": "ast-grep/agent-skill",
+      "sourceType": "github"
+    },
+    "commit-staged": {
+      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394",
+      "computedHash": "c64732adfcea98164f35b8084382024d95742e472809ea1109bdd7f61dc486e4",
+      "skillPath": "skills/commit-staged/SKILL.md",
+      "source": "ttakanawa/agent-skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "markdown-writing-style": {
+      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394",
+      "computedHash": "d32a2642f01f1eb25a949342e96a7f15a31ef3c9066d9d06ecbbba044c4e1c30",
+      "skillPath": "skills/markdown-writing-style/SKILL.md",
+      "source": "ttakanawa/agent-skills",
+      "sourceType": "github"
+    },
+    "open-pr": {
+      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394",
+      "computedHash": "659a10c1b22484c6e5043040c7e8422fe6a28ffcc04cea5026cc5d6deab32693",
+      "skillPath": "skills/open-pr/SKILL.md",
+      "source": "ttakanawa/agent-skills",
+      "sourceType": "github"
+    },
+    "orca-cli": {
+      "commit": "a3915e01ff6aaa5cef2ae95e21e59148bc579244",
+      "computedHash": "7d309629c4fa9b197342f242eb590b80ab6ac9e3f1fd41baf922eab2881664f3",
+      "skillPath": "skills/orca-cli/SKILL.md",
+      "source": "stablyai/orca",
+      "sourceType": "github"
+    },
+    "orca-linear": {
+      "commit": "a3915e01ff6aaa5cef2ae95e21e59148bc579244",
+      "computedHash": "18b7e17a37afea91f1b7ed20d716ba8acc949d3a860abf1babe6c0b2e332e867",
+      "skillPath": "skills/orca-linear/SKILL.md",
+      "source": "stablyai/orca",
+      "sourceType": "github"
+    },
+    "orchestration": {
+      "commit": "a3915e01ff6aaa5cef2ae95e21e59148bc579244",
+      "computedHash": "335a41b8a238ba587e3129d7755bc9c324b4e9240bfebbac2beaa7823c2a72a7",
+      "skillPath": "skills/orchestration/SKILL.md",
+      "source": "stablyai/orca",
+      "sourceType": "github"
+    },
+    "shellcheck-configuration": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "e4a65482cd932438bf6d98cc404814ad3cb8e21b13ad3589215489db1bd9df63",
+      "skillPath": "plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "update-commit-message": {
+      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394",
+      "computedHash": "5681eeca0e823b253f6f6254c3f688171c77d1efa21de9ee4711a8b2c658c41d",
+      "skillPath": "skills/update-commit-message/SKILL.md",
+      "source": "ttakanawa/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

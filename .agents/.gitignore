@@ -1,0 +1,5 @@
+# Global skills lock written by `bunx skills add -g` / `update -g`.
+# It records what one machine installed, without a content hash, so sharing it
+# hides drift on other machines. External skills are installed at project scope
+# instead and recorded in ../skills-lock.json.
+.skill-lock.json

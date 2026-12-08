@@ -3,11 +3,15 @@ synced/
 
 # Untracked skills
 computer-use/
+
+# External skills installed with `bunx skills add` (recorded in ../../skills-lock.json)
+ast-grep/
+commit-staged/
 find-skills/
+markdown-writing-style/
+open-pr/
 orca-cli/
 orca-linear/
 orchestration/
-commit-staged/
-markdown-writing-style/
-open-pr/
+shellcheck-configuration/
 update-commit-message/

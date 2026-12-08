@@ -40,6 +40,7 @@ All documentation and comments in this repository are written in English.
 │   ├── raycast/script_commands/ # Raycast script commands
 │   └── agent-deck/              # tmux dashboard for parallel AI agents (poller + fzf UI)
 ├── .agents/
+│   ├── .gitignore               # Ignores the global skills lock
 │   └── skills/                  # Shared Agent Skills (Claude Code / Codex / OpenCode)
 ├── .claude/
 │   ├── .gitignore               # Allowlist for tracked Claude Code files
@@ -68,6 +69,7 @@ All documentation and comments in this repository are written in English.
 │   ├── extensions               # Extension list
 │   ├── link.sh                  # Symlink settings
 │   └── install.sh / dump.sh     # Install / dump extensions
+├── skills-lock.json             # External skills installed with bunx skills (source, commit, hash)
 ├── link_dotfiles.sh             # Symlink dotfiles to $HOME
 ├── sync_claude_skills.sh        # Link shared skills into .claude/skills
 └── Makefile                     # Upstream remote sync operations
@@ -78,6 +80,8 @@ All documentation and comments in this repository are written in English.
   ```bash
   # Stop Codex before the first run so ~/.codex can be migrated safely.
   ./link_dotfiles.sh                  # Symlink dotfiles to $HOME (also runs sync_claude_skills.sh)
+  bunx skills install                 # Install external skills recorded in skills-lock.json
+  ./sync_claude_skills.sh             # Link the installed skills into .claude/skills
   ./homebrew/install.sh               # Install Homebrew packages
   ./vscode/link.sh                    # Symlink VS Code/Cursor settings
   ./.config/tmux/scripts/install-plugins.sh   # Install tmux plugins
