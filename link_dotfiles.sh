@@ -168,3 +168,5 @@ for target in ${targets}; do
 
   ln -si "$target_pwd" "$target_home"
 done
+
+"$dotfiles_root/sync_claude_skills.sh"

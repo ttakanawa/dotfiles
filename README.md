@@ -69,6 +69,7 @@ All documentation and comments in this repository are written in English.
 │   ├── link.sh                  # Symlink settings
 │   └── install.sh / dump.sh     # Install / dump extensions
 ├── link_dotfiles.sh             # Symlink dotfiles to $HOME
+├── sync_claude_skills.sh        # Link shared skills into .claude/skills
 └── Makefile                     # Upstream remote sync operations
 ```
 
@@ -76,7 +77,7 @@ All documentation and comments in this repository are written in English.
 
   ```bash
   # Stop Codex before the first run so ~/.codex can be migrated safely.
-  ./link_dotfiles.sh                  # Symlink dotfiles to $HOME
+  ./link_dotfiles.sh                  # Symlink dotfiles to $HOME (also runs sync_claude_skills.sh)
   ./homebrew/install.sh               # Install Homebrew packages
   ./vscode/link.sh                    # Symlink VS Code/Cursor settings
   ./.config/tmux/scripts/install-plugins.sh   # Install tmux plugins
@@ -178,6 +179,8 @@ Keep this list in sync with the [Claude Code definitions](.claude/agents/) and [
 ### Skills
 
 <https://code.claude.com/docs/en/skills>
+
+`.claude/skills/.gitignore` is an allowlist: it ignores everything and lists only the tracked skills. When adding a skill directory under `.claude/skills/`, also add `!<name>/` and `!<name>/**` to that file; otherwise git ignores the new skill.
 
 | Skill | Description |
 | ------ | ------------- |
