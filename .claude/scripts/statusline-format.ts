@@ -62,32 +62,71 @@ export function formatResetTime(resets_at: number, includeDate = true): string {
   return tzAbbr ? `${dateStr} ${timePart} ${tzAbbr}` : `${dateStr} ${timePart}`;
 }
 
+/**
+ * Format the remaining time until a Unix epoch (seconds) as compact text.
+ * - ≥ 1 day → "2d5h"
+ * - < 1 day → "3h15m"
+ * - < 1 hour → "42m"
+ */
+export function formatRemaining(resetsAt: number): string {
+  const diffSec = Math.max(0, resetsAt - Date.now() / 1000);
+  const days = Math.floor(diffSec / 86400);
+  const hours = Math.floor((diffSec % 86400) / 3600);
+  const minutes = Math.floor((diffSec % 3600) / 60);
+
+  if (days > 0) return `${days}d${hours}h`;
+  if (hours > 0) return `${hours}h${minutes}m`;
+  return `${minutes}m`;
+}
+
+/** Length of the weekly rate-limit window in seconds. */
+const SEVEN_DAY_SEC = 7 * 24 * 3600;
+
+/**
+ * Percentage (0-100) of a rate-limit window that has already elapsed.
+ * The window ends at `resetsAt` and is `windowSec` long, so
+ * elapsed = windowSec - remaining, clamped to [0, 100].
+ */
+export function elapsedPercent(
+  resetsAt: number,
+  windowSec: number,
+  nowSec: number = Date.now() / 1000,
+): number {
+  const remaining = Math.max(0, resetsAt - nowSec);
+  const elapsed = windowSec - remaining;
+  return Math.min(100, Math.max(0, (elapsed / windowSec) * 100));
+}
+
 function formatRateLimit(
   label: string,
   pct: number | undefined,
   resetsAt: number | undefined,
   includeDate = true,
+  windowSec?: number,
 ): string {
   if (pct == null) return "";
   const rounded = Math.round(pct);
   const resetStr = resetsAt ? formatResetTime(resetsAt, includeDate) : "";
-  const text = resetStr ? `${label}:${rounded}% (reset: ${resetStr})` : `${label}:${rounded}%`;
+  const remaining = resetsAt ? formatRemaining(resetsAt) : "";
+  const elapsedPart =
+    resetsAt && windowSec ? `elapsed:${Math.round(elapsedPercent(resetsAt, windowSec))}%` : "";
+  const resetPart = resetStr ? (remaining ? `reset: ${resetStr}, ${remaining} left` : `reset: ${resetStr}`) : "";
+  const detail = [elapsedPart, resetPart].filter(Boolean).join(", ");
+  const text = detail ? `${label}:${rounded}% (${detail})` : `${label}:${rounded}%`;
   return `⏱ ${c.yellow}${text}${c.reset}`;
 }
 
 export function buildLine1(data: StatuslineInput, branch: string): string {
   const parts: string[] = [];
   const ctxUsed  = data.context_window?.used_percentage;
-  const turnIn   = data.context_window?.current_usage?.input_tokens;
-  const turnOut  = data.context_window?.current_usage?.output_tokens;
   const totalIn  = data.context_window?.total_input_tokens;
   const totalOut = data.context_window?.total_output_tokens;
+  const model    = data.model?.display_name ?? "";
+  const ctxSize  = data.context_window?.context_window_size;
+  const effort   = data.effort?.level ?? "";
 
   if (branch) {
     parts.push(`${c.green}🌿 ${branch}${c.reset}`);
-  }
-  if (turnIn != null && turnOut != null) {
-    parts.push(`📊 ${c.yellow}in:${turnIn} out:${turnOut}${c.reset}`);
   }
   if (totalIn != null && totalOut != null) {
     parts.push(`💬 ${c.cyan}${formatSize(totalIn + totalOut)}${c.reset}`);
@@ -95,15 +134,6 @@ export function buildLine1(data: StatuslineInput, branch: string): string {
   if (ctxUsed != null) {
     parts.push(`🧠 ${c.purple}${Math.round(ctxUsed)}%${c.reset}`);
   }
-  return parts.join("  |  ");
-}
-
-export function buildLine2(data: StatuslineInput): string {
-  const parts: string[] = [];
-  const model   = data.model?.display_name ?? "";
-  const ctxSize = data.context_window?.context_window_size;
-  const effort  = data.effort?.level ?? "";
-
   if (model) {
     const sizeStr = ctxSize ? ` ${formatSize(ctxSize)}` : "";
     parts.push(`${c.cyan}${model}${sizeStr}${c.reset}`);
@@ -114,7 +144,7 @@ export function buildLine2(data: StatuslineInput): string {
   return parts.join("  |  ");
 }
 
-export function buildLine3(data: StatuslineInput): string {
+export function buildLine2(data: StatuslineInput): string {
   const parts: string[] = [];
   const sessionId   = data.session_id ?? "";
   const sessionName = data.session_name ?? "";
@@ -128,12 +158,12 @@ export function buildLine3(data: StatuslineInput): string {
   return parts.join("  |  ");
 }
 
-export function buildLine4(data: StatuslineInput): string {
+export function buildLine3(data: StatuslineInput): string {
   const parts: string[] = [];
   const rl5h = data.rate_limits?.five_hour;
   const rl7d = data.rate_limits?.seven_day;
   const rl5 = formatRateLimit("5h", rl5h?.used_percentage, rl5h?.resets_at, false);
-  const rl7 = formatRateLimit("7d", rl7d?.used_percentage, rl7d?.resets_at, true);
+  const rl7 = formatRateLimit("7d", rl7d?.used_percentage, rl7d?.resets_at, true, SEVEN_DAY_SEC);
   if (rl5) parts.push(rl5);
   if (rl7) parts.push(rl7);
   return parts.join("  |  ");
