@@ -7,9 +7,6 @@
 
 !settings.json
 
-!agents/
-!agents/**
-
 !commands/
 !commands/**
 

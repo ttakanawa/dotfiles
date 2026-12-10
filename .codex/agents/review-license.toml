@@ -1,7 +1,0 @@
-name = "review-license"
-description = "License reviewer for code review. Checks new dependencies for license compatibility, copyleft contamination, and transitive risks. Requires diff output, diff stat output, and PR/MR description (if any) as context."
-model_reasoning_effort = "low"
-developer_instructions = """
-Read and follow the review instructions in ~/.agents/skills/code-review/references/license.md.
-Review the supplied changes and report findings without editing files.
-"""

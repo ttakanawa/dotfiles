@@ -1,122 +1,83 @@
 ---
 name: code-review
-description: Unified code review for GitLab MRs, GitHub PRs, commit hashes, or git diffs. Covers architecture, guidelines, security, code quality, performance, readability, and licensing.
+description: Review GitLab MRs, GitHub PRs, commits, or local git diffs and report findings as Conventional Comments with a merge verdict. Covers architecture, guidelines, security, code quality, performance, readability, and licensing.
 allowed-tools: Bash(echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS)
 ---
 
 # Code Review
 
-## Supported Review Targets
+## Report Format
 
-Determine the review target from user input or arguments:
+The report lets the user decide whether the change can merge and what to fix first.
 
-| Target | How to detect | Command to get diff |
-| ------ | ------ | ------ |
-| GitLab MR | GitLab URL or MR number in a GitLab repository | `glab mr view -F json <ID>` for context and `glab mr diff <ID> --raw` for the diff |
-| GitHub PR | GitHub URL or PR number in a GitHub repository | `gh pr view <ID> --json title,body,baseRefName,headRefName` for context and `gh pr diff <ID> --color=never` for the diff |
-| Commit hash(es) | 1+ SHA strings (7-40 chars) | Single: `git diff <hash>^..<hash>` / Multiple: `git diff <first>^..<last>` |
-| Git diff (default) | No arguments given | `git diff --staged` then `git diff` (fallback: `git log --oneline -5`) |
+- Each comment follows [Conventional Comments](https://conventionalcomments.org/) and is decorated `(blocking)` or `(non-blocking)`. It links to the file and line, explains the impact, and gives a concrete fix.
+- Blocking comments come first. A problem that recurs in several places is one comment that links to every location.
+- The scope states in concrete terms what was checked and how, and what was not checked and why. The user should be able to tell what the verdict covers and what is left for them to verify.
+- Every file path and code reference is a link: for an MR or PR, to the file at its head commit on GitHub or GitLab; for commits and local changes, a repository-relative path. Point at lines with an anchor such as `#L42`.
+- The report ends with a summary and a verdict.
 
-## Workflow
+The review is complete when the scope accounts for the change and the code it affects: each appears as either checked or not checked with a reason.
 
-### Step 1: Identify review target
+Write the report in this shape:
 
-Parse arguments to determine which target type. If ambiguous, ask the user.
+````markdown
+## Review Scope
 
-### Step 2: Gather context
+**Change:** Small refactor within one module
 
-- **MR/PR**: Fetch title, description, source/target branches. Read the description carefully for spec, implementation notes, and review points.
-- **Commits/Diff**: Run the appropriate diff command.
+**✅ Checked**
 
-### Step 3: Get the big picture
+- Read every changed file in full, plus the four call sites of [parseConfig](src/config.ts#L12-L30)
+- Ran `npm test`: all 212 tests passed
+- Compared the new error handling with the existing handlers in [src/api/](src/api/)
 
-Collect file names and line counts for the same changes as Step 2. Use the same Git diff range with `--numstat` or pipe the downloaded patch through `git apply --numstat`.
+**➖ Not checked**
 
-### Step 4: Choose execution mode
+- Behavior with production data — only the test suite was run, and there is no access to production
+- Generated code in [src/gen/](src/gen/) — it is produced by the code generator, not written by hand
+- Services outside this repository that consume the changed `/users` response — their code is in other repositories
+- Security and licensing — the change does not touch input handling, secrets, or dependencies
 
-**Codex:** Delegate to the named review agents in Step 5. If the client only exposes general-purpose subagents, assign one category per subagent and include the corresponding checklist from the table in its prompt.
+## Comments
 
-**Claude Code:** Check the environment variable to determine available modes.
+### #1 issue (blocking): User input reaches the shell unescaped
 
-  ```bash
-  echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS
-  ```
+File: [src/run.ts#L42](src/run.ts#L42)
 
-| Mode | Description | When available |
-| ------ | ------------- | --------------- |
-| **Subagents** | Spawn a subagent per category for parallel review. **Note:** background subagents cannot request tool permissions interactively — if the user has not pre-approved Read/Bash, agents may fail. Warn the user of this risk when presenting this option. | Always |
-| **Teammates** | Spawn a teammate per category for parallel review | Only when `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is `"1"` or `"true"` |
+Why it is a problem and how to fix it.
 
-If Teammates is available, present both options. Otherwise, use Subagents directly.
+```text
+// NG
+problematic code
 
-### Step 5: Execute review
+// OK
+fixed code
+```
 
-Spawn one reviewer per category. Each named agent reads its own checklist.
+## Review Summary
 
-| Agent | Category and checklist |
-| ------ | ------ |
-| `review-architecture` | [Architecture](references/architecture.md) |
-| `review-guidelines` | [Guidelines](references/guidelines.md) |
-| `review-security` | [Security](references/security.md) |
-| `review-code-quality` | [Code Quality](references/code-quality.md) |
-| `review-performance` | [Performance](references/performance.md) |
-| `review-readability` | [Readability](references/readability.md) |
-| `review-license` | [License](references/license.md) |
+- Blocking: 1 (issue: 1)
+- Non-blocking: 4 (issue: 1, suggestion: 2, nitpick: 1)
 
-Each agent's prompt **must** include all of the following context so the agent can work without fetching it:
-
-1. **Diff output** — The full diff from Step 2
-2. **File list with line counts** — The `--stat` output from Step 3
-3. **PR/MR description** — Title, description, and review points (if applicable)
-
-Run independent reviews in parallel up to the client's concurrency limit. As slots become available, dispatch the remaining categories. Wait for all seven results and consolidate duplicate findings before counting them.
-
-### Step 6: Report findings
-
-Use the output format below. Organize findings by severity.
-
-## Output Format
-
-For each issue:
-
-  ```text
-  #N [SEVERITY][Category] Short description of the issue
-  File: path/to/file:line_number
-  Issue: Detailed explanation of the problem
-  Fix: How to fix it
-
-  // NG
-  problematic code
-
-  // OK
-  fixed code
-  ```
-
-Severity levels: `CRITICAL` > `HIGH` > `MEDIUM` > `LOW`
-
-Categories: `Architecture` / `Guidelines` / `Security` / `Code Quality` / `Performance` / `Readability` / `License`
-
-### Summary Table
-
-End every review with:
-
-  ```markdown
-  ## Review Summary
-
-  | Severity | Count | Status |
-  | ------ | ------ | ------ |
-  | CRITICAL | 0     | pass   |
-  | HIGH     | 0     | pass   |
-  | MEDIUM   | 0     | info   |
-  | LOW      | 0     | note   |
-
-  Verdict: APPROVE / WARNING / BLOCK
-  ```
-
-## Approval Criteria
+**Verdict:** APPROVE / WARNING / BLOCK
+````
 
 | Verdict | Condition |
 | ------ | ------ |
-| APPROVE | No CRITICAL or HIGH issues |
-| WARNING | HIGH issues only (can merge with caution) |
-| BLOCK | CRITICAL issues found — must fix before merge |
+| APPROVE | No `issue` comments |
+| WARNING | Non-blocking `issue` comments only (can merge with caution) |
+| BLOCK | At least one blocking comment — must resolve before merge |
+
+## Checklists
+
+These checklists are reference material: examples of what each area can involve. They are not a list to work through item by item, and covering them does not make a review complete. Review the change on its own terms and draw on them where they help.
+
+| Area | Checklist |
+| ------ | ------ |
+| Architecture | [architecture.md](checklists/architecture.md) |
+| Guidelines | [guidelines.md](checklists/guidelines.md) |
+| Security | [security.md](checklists/security.md) |
+| Code Quality | [code-quality.md](checklists/code-quality.md) |
+| Performance | [performance.md](checklists/performance.md) |
+| Readability | [readability.md](checklists/readability.md) |
+| License | [license.md](checklists/license.md) |

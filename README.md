@@ -46,7 +46,6 @@ All documentation and comments in this repository are written in English.
 │   ├── .gitignore               # Allowlist for tracked Claude Code files
 │   ├── CLAUDE.md                # Shared AI instructions (source of truth for all tools)
 │   ├── settings.json            # Hooks, status line, attribution, preferences
-│   ├── agents/                  # Custom agents
 │   ├── commands/                # Slash commands
 │   ├── contexts/                # Context profiles (dev, research, review)
 │   ├── skills/                  # Claude Code-specific skills and links to shared skills
@@ -54,7 +53,6 @@ All documentation and comments in this repository are written in English.
 ├── .codex/
 │   ├── .gitignore               # Allowlist for tracked Codex files
 │   ├── AGENTS.md                → symlink → ../.claude/CLAUDE.md
-│   ├── agents/                  # Named code review subagents
 │   ├── config.toml              # User-level Codex configuration
 │   ├── hooks.json               # Codex hook definitions
 │   ├── keybindings.json         # Codex app keybindings
@@ -108,7 +106,6 @@ All documentation and comments in this repository are written in English.
       ├── hooks.json       → dotfiles/.codex/hooks.json
       ├── keybindings.json → dotfiles/.codex/keybindings.json
       ├── AGENTS.md        → dotfiles/.codex/AGENTS.md
-      ├── agents/          → dotfiles/.codex/agents/
       ├── rules/           → dotfiles/.codex/rules/
       ├── scripts/         → dotfiles/.codex/scripts/
       └── ...                                  # Auth, sessions, caches, and other runtime state
@@ -165,20 +162,9 @@ Never add attribution footers (e.g., "Generated with Claude Code") to any output
 | `Codex` | `~/.codex/config.toml` | `[mcp_servers.<name>]` in TOML |
 | `OpenCode` | `~/.config/opencode/opencode.json` | `mcp` in JSON / JSONC |
 
-### Code Review Agents
+### Code Review
 
-Use `$code-review` in Codex or `/code-review` in Claude Code to run the [shared review workflow](.agents/skills/code-review/SKILL.md).
-Keep this list in sync with the [Claude Code definitions](.claude/agents/) and [Codex definitions](.codex/agents/).
-
-| Agent | Description |
-| ------ | ------------- |
-| `review-architecture` | Layer violations, dependency direction |
-| `review-guidelines` | Project rules, conventions compliance |
-| `review-security` | Vulnerability patterns |
-| `review-code-quality` | Function size, error handling, dead code |
-| `review-performance` | Algorithms, caching, query optimization |
-| `review-readability` | Complex logic, naming |
-| `review-license` | License compatibility for new deps |
+Use `$code-review` in Codex or `/code-review` in Claude Code to run the [shared review skill](.agents/skills/code-review/SKILL.md). Its per-category [checklists](.agents/skills/code-review/checklists/) live inside the skill, so it needs no agent definitions.
 
 ### Skills
 
