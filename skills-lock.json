@@ -8,7 +8,7 @@
       "sourceType": "github"
     },
     "commit-staged": {
-      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394",
+      "commit": "f72f2f4d52ae28f2678599ffda17702df7031cb4",
       "computedHash": "c64732adfcea98164f35b8084382024d95742e472809ea1109bdd7f61dc486e4",
       "skillPath": "skills/commit-staged/SKILL.md",
       "source": "ttakanawa/agent-skills",
@@ -22,14 +22,14 @@
       "sourceType": "github"
     },
     "markdown-writing-style": {
-      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394",
+      "commit": "f72f2f4d52ae28f2678599ffda17702df7031cb4",
       "computedHash": "d32a2642f01f1eb25a949342e96a7f15a31ef3c9066d9d06ecbbba044c4e1c30",
       "skillPath": "skills/markdown-writing-style/SKILL.md",
       "source": "ttakanawa/agent-skills",
       "sourceType": "github"
     },
     "open-pr": {
-      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394",
+      "commit": "f72f2f4d52ae28f2678599ffda17702df7031cb4",
       "computedHash": "659a10c1b22484c6e5043040c7e8422fe6a28ffcc04cea5026cc5d6deab32693",
       "skillPath": "skills/open-pr/SKILL.md",
       "source": "ttakanawa/agent-skills",
