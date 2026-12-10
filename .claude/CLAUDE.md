@@ -62,4 +62,4 @@ Use uv for Python execution; do not invoke python or python3 directly.
 
 Additional CLI tools installed include:
 
-`fd`, `rg`, `jq`, `tree`, `ghb`, `glab`, `uv`, `bunx`, `mise`
+`fd`, `rg`, `jq`, `tree`, `gh`, `glab`, `uv`, `bunx`, `mise`
