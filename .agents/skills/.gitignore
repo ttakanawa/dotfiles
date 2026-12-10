@@ -14,5 +14,5 @@ orca-cli/
 orca-linear/
 orchestration/
 review-report/
+reword-commit/
 shellcheck-configuration/
-update-commit-message/

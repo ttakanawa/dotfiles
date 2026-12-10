@@ -186,9 +186,9 @@ Use `$review-report` in Codex or `/review-report` in Claude Code to run the [rev
 | `/orca-linear` | Manage Linear tickets through the Orca CLI |
 | `/orchestration` | Coordinate Orca worker agents and collect results |
 | `/review-report` | Review GitLab MRs, GitHub PRs, commits, or diffs |
+| `/reword-commit` | Regenerate commit message via rebase |
 | `/setup-environment` | Set up or change development environments using mise and uv |
 | `/shellcheck-configuration` | Configure ShellCheck and improve shell script quality |
-| `/update-commit-message` | Regenerate commit message via rebase |
 | `/v` | Neovim environment guide |
 
 ### Contexts

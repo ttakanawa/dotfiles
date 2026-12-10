@@ -63,18 +63,18 @@
       "source": "ttakanawa/agent-skills",
       "sourceType": "github"
     },
+    "reword-commit": {
+      "commit": "f72f2f4d52ae28f2678599ffda17702df7031cb4",
+      "computedHash": "1f8f41f7ef22c81f1b118c986cec9f6c267141f09207dfd852736ae7a9b25e81",
+      "skillPath": "skills/reword-commit/SKILL.md",
+      "source": "ttakanawa/agent-skills",
+      "sourceType": "github"
+    },
     "shellcheck-configuration": {
       "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
       "computedHash": "e4a65482cd932438bf6d98cc404814ad3cb8e21b13ad3589215489db1bd9df63",
       "skillPath": "plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md",
       "source": "wshobson/agents",
-      "sourceType": "github"
-    },
-    "update-commit-message": {
-      "commit": "13fc570c5329ef94521bc8a26840bd21aedf8394",
-      "computedHash": "5681eeca0e823b253f6f6254c3f688171c77d1efa21de9ee4711a8b2c658c41d",
-      "skillPath": "skills/update-commit-message/SKILL.md",
-      "source": "ttakanawa/agent-skills",
       "sourceType": "github"
     }
   },
