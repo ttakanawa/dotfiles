@@ -56,6 +56,10 @@ Punctuation (。、) follows the same rule as English periods and commas: no spa
 - OK: `まず、 Claude Code を使う`
 - NG: `まず、Claude Code を使う`
 
+### Descriptive Labels
+
+Name headings and items by their content, not with symbolic labels such as `S1` or `A2`.
+
 ## CLI tools
 
 Use uv for Python execution; do not invoke python or python3 directly.
