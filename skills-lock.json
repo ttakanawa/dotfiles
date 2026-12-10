@@ -56,6 +56,13 @@
       "source": "stablyai/orca",
       "sourceType": "github"
     },
+    "review-report": {
+      "commit": "f72f2f4d52ae28f2678599ffda17702df7031cb4",
+      "computedHash": "24d6c369acd0cb355a7961d25b2f11e91a0299819a7d32d83eea1896e637056c",
+      "skillPath": "skills/review-report/SKILL.md",
+      "source": "ttakanawa/agent-skills",
+      "sourceType": "github"
+    },
     "shellcheck-configuration": {
       "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
       "computedHash": "e4a65482cd932438bf6d98cc404814ad3cb8e21b13ad3589215489db1bd9df63",

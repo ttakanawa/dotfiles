@@ -164,7 +164,7 @@ Never add attribution footers (e.g., "Generated with Claude Code") to any output
 
 ### Code Review
 
-Use `$code-review` in Codex or `/code-review` in Claude Code to run the [shared review skill](.agents/skills/code-review/SKILL.md). Its per-category [checklists](.agents/skills/code-review/checklists/) live inside the skill, so it needs no agent definitions.
+Use `$review-report` in Codex or `/review-report` in Claude Code to run the [review-report skill](https://github.com/ttakanawa/agent-skills/tree/main/skills/review-report) from agent-skills. Its per-category checklists live inside the skill, so it needs no agent definitions.
 
 ### Skills
 
@@ -175,7 +175,6 @@ Use `$code-review` in Codex or `/code-review` in Claude Code to run the [shared 
 | Skill | Description |
 | ------ | ------------- |
 | `/ast-grep` | Search code using AST patterns and structural rules |
-| `/code-review` | Review GitLab MRs, GitHub PRs, commits, or diffs |
 | `/commit-staged` | Create a Conventional Commits message from staged changes |
 | `/explain-schema` | Explain database tables and relationships with a diagram |
 | `/find-skills` | Discover and install agent skills |
@@ -186,6 +185,7 @@ Use `$code-review` in Codex or `/code-review` in Claude Code to run the [shared 
 | `/orca-cli` | Manage Orca worktrees, terminals, automations, and browser |
 | `/orca-linear` | Manage Linear tickets through the Orca CLI |
 | `/orchestration` | Coordinate Orca worker agents and collect results |
+| `/review-report` | Review GitLab MRs, GitHub PRs, commits, or diffs |
 | `/setup-environment` | Set up or change development environments using mise and uv |
 | `/shellcheck-configuration` | Configure ShellCheck and improve shell script quality |
 | `/update-commit-message` | Regenerate commit message via rebase |

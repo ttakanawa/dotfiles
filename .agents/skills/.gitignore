@@ -13,5 +13,6 @@ open-pr/
 orca-cli/
 orca-linear/
 orchestration/
+review-report/
 shellcheck-configuration/
 update-commit-message/

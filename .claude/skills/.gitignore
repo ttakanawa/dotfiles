@@ -5,9 +5,6 @@
 
 !.gitignore
 
-!code-review/
-!code-review/**
-
 !get-session-file/
 !get-session-file/**
 
