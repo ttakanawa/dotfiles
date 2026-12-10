@@ -2,7 +2,7 @@
 
 ## Confirm Before Acting
 
-Before making changes, explain the overall picture of what will change and how, then ask for confirmation before proceeding.
+Before changes that are hard to reverse or reach beyond this machine, explain what will change and ask. For local, reversible edits the user asked for, go ahead and summarize afterwards. A go-ahead covers only the actions and targets named.
 
 When asking for confirmation, display the proposed action or exact wording in a separate paragraph or block immediately before the question.
 
